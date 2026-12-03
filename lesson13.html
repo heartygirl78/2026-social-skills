@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>13차시 - 관점의 다양성 인식하기</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{
+  --primary:#9b87c9; --primary-dark:#6f5aa8; --primary-soft:#efe9fb;
+  --bg:#fbf7f2; --card:#fffefb;
+  --text:#3a3642; --sub:#8a8292; --border:#ece3f2;
+  --accent:#ffe1ec; --accent-text:#b1507a; --good:#4f9c76;
+  --radius-lg:22px; --radius-md:16px; --radius-sm:12px;
+
+  --lavender:#e6def8; --lavender-dark:#7c62b8;
+  --mint:#cdeedd; --mint-dark:#4f9c76;
+  --peach:#ffe3cf; --peach-dark:#c97b3f;
+  --sky:#d3e7fb; --sky-dark:#5f8fc0;
+  --pink:#ffdbe9; --pink-dark:#c15c82;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0; font-family:'Pretendard',-apple-system,'Noto Sans KR',sans-serif;
+  background:var(--bg); color:var(--text); line-height:1.8; padding-bottom:70px;
+  font-size:17px;
+}
+header.top{
+  background:linear-gradient(135deg,#a995d4 0%,#e8b4cf 100%); color:#fff; padding:20px 22px; position:sticky; top:0; z-index:10;
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+header.top a{color:#fff; text-decoration:none; font-size:16px; font-weight:600; border:2px solid rgba(255,255,255,.7); padding:9px 18px; border-radius:24px;}
+header.top a:hover{background:rgba(255,255,255,.18);}
+.title{font-size:21px; font-weight:800; letter-spacing:-0.2px;}
+.wrap{max-width:800px; margin:28px auto; padding:0 18px;}
+.card{
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius-lg);
+  padding:28px 28px; margin-bottom:24px; box-shadow:0 2px 14px rgba(60,60,40,.05);
+}
+.card h2{margin-top:0; font-size:21px; font-weight:800; color:var(--primary-dark); display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.badge{display:inline-block; background:var(--accent); color:var(--accent-text); font-size:14px; padding:5px 14px; border-radius:24px; font-weight:700;}
+.sub{color:var(--sub); font-size:16px; margin:6px 0 16px; line-height:1.7;}
+.flow{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;}
+.flow span{background:var(--primary-soft); color:var(--primary-dark); font-size:15px; font-weight:600; padding:9px 16px; border-radius:24px;}
+label{display:block; font-size:16px; font-weight:700; margin:18px 0 8px; color:var(--text);}
+input[type=text], textarea, select{
+  width:100%; padding:14px 16px; border:2px solid var(--border); border-radius:var(--radius-sm); font-size:17px;
+  font-family:inherit; background:#fffdf9; color:var(--text); line-height:1.6;
+}
+input[type=text]:focus, textarea:focus, select:focus{
+  outline:none; border-color:var(--primary); background:#fff; box-shadow:0 0 0 4px var(--primary-soft);
+}
+textarea{resize:vertical; min-height:90px;}
+.row-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.info-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:8px;}
+@media (max-width:600px){.row-grid,.info-grid{grid-template-columns:1fr 1fr;}}
+.music-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:14px;}
+@media (max-width:600px){.music-grid{grid-template-columns:1fr;}}
+.music-box{border:2px solid var(--border); border-radius:var(--radius-md); padding:18px; background:#fffdf9; transition:border-color .15s;}
+.music-box:hover{border-color:var(--primary);}
+.music-box .mtitle{font-weight:800; font-size:16px; margin-bottom:10px; color:var(--primary-dark);}
+.chk{display:flex; align-items:center; gap:10px; font-size:16px; font-weight:500; margin:10px 0; cursor:pointer; padding:4px 0;}
+.chk input{width:22px; height:22px; accent-color:var(--primary); cursor:pointer; flex-shrink:0;}
+.example{background:var(--primary-soft); border-left:4px solid var(--primary); padding:12px 16px; font-size:15px; color:var(--primary-dark); border-radius:10px; margin:10px 0; line-height:1.7;}
+.blank-sentence{font-size:17px; line-height:2.4; margin:14px 0; font-weight:500;}
+.blank-sentence input{display:inline-block; width:200px; border:none; border-bottom:3px solid var(--primary); border-radius:0; padding:4px 8px; font-size:17px; background:var(--primary-soft); font-weight:700; color:var(--primary-dark);}
+.actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px;}
+button{
+  cursor:pointer; border:none; border-radius:var(--radius-sm); padding:15px 26px; font-size:16px; font-weight:700;
+  font-family:inherit; transition:transform .1s, background .15s;
+}
+button:active{transform:scale(0.97);}
+.btn-primary{background:var(--primary); color:#fff; box-shadow:0 3px 10px rgba(123,99,180,.35);}
+.btn-primary:hover{background:var(--primary-dark);}
+.btn-ghost{background:#fff; color:var(--primary-dark); border:2px solid var(--border);}
+.btn-ghost:hover{background:var(--primary-soft); border-color:var(--primary);}
+.save-status{font-size:14.5px; color:var(--good); margin-top:14px; min-height:20px; font-weight:600;}
+.navfoot{display:flex; justify-content:space-between; max-width:800px; margin:0 auto 48px; padding:0 18px;}
+.navfoot a{
+  text-decoration:none; font-size:16px; color:var(--primary-dark); border:2px solid var(--border);
+  background:#fff; padding:13px 20px; border-radius:var(--radius-sm); font-weight:700;
+}
+.navfoot a:hover{background:var(--primary-soft); border-color:var(--primary);}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="title">사회정서교육 디지털 학습자료 &middot; 중1</div>
+  <a href="index.html">&larr; 목차로 돌아가기</a>
+</header>
+<div class="wrap">
+
+  <div class="card">
+    <h2>수업 안내 <span class="badge">학습 목표</span></h2>
+    <p class="sub">같은 사물이나 상황을 바라볼 때 사람마다 관점이 다를 수 있음을 이해하고 존중한다.</p>
+    <div class="flow">
+      <span>도입 - 착시 그림 관찰</span>
+      <span>이해하기 - 시각에 따른 관점 차이</span>
+      <span>연습하기 - 나와 친구의 시각 비교</span>
+      <span>적용하기 - 다르게 본 경험 나누기</span>
+      <span>정리하기 - 관점 존중 실천 다짐</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>학생 정보 입력</h2>
+    <div class="info-grid">
+      <div><label for="grade">학년</label><input type="text" id="grade" placeholder="예: 1"></div>
+      <div><label for="classno">반</label><input type="text" id="classno" placeholder="예: 3"></div>
+      <div><label for="studentno">번호</label><input type="text" id="studentno" placeholder="예: 15"></div>
+      <div><label for="name">이름</label><input type="text" id="name" placeholder="홍길동"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>활동지 13 &middot; 우리는 왜 다르게 보일까?</h2>
+    <p class="sub">같은 대상이라도 관점에 따라 다르게 해석될 수 있음을 이해하고 활동지를 작성해 봅시다.</p>
+
+    <label>1. 착시 그림을 보고 관찰한 내용을 적어봅시다.</label>
+    <div class="row-grid">
+      <div>
+        <label for="my_view" style="font-size:15px; font-weight:600; color:var(--primary-dark);">∙ 내가 본 모습</label>
+        <textarea id="my_view" placeholder="내가 먼저 보거나 다르게 알아차린 모습을 적어보세요."></textarea>
+      </div>
+      <div>
+        <label for="friend_view" style="font-size:15px; font-weight:600; color:var(--primary-dark);">∙ 친구가 본 모습</label>
+        <textarea id="friend_view" placeholder="친구나 다른 사람이 바라본 모습을 적어보세요."></textarea>
+      </div>
+    </div>
+
+    <label for="reason_diff">2. 왜 다르게 보였을까요? (나와 친구가 다르게 본 이유)</label>
+    <textarea id="reason_diff" placeholder="서로 다르게 관찰하거나 생각하게 된 이유를 적어보세요."></textarea>
+
+    <label for="respect_meaning">3. 서로 다른 관점을 존중한다는 것은 어떤 의미일까요?</label>
+    <textarea id="respect_meaning" placeholder="관점의 다양성을 이해하고 존중한다는 것에 대한 생각을 적어보세요."></textarea>
+
+    <label>4. 오늘 배운 내용을 정리해 봅시다.</label>
+    <div class="row-grid">
+      <div>
+        <label for="learned" style="font-size:15px; font-weight:600; color:var(--primary-dark);">∙ 새롭게 알게 된 점</label>
+        <textarea id="learned" placeholder="오늘 수업을 통해 깨달은 점을 적어보세요."></textarea>
+      </div>
+      <div>
+        <label for="promise" style="font-size:15px; font-weight:600; color:var(--primary-dark);">∙ 앞으로 실천해 보고 싶은 점</label>
+        <textarea id="promise" placeholder="친구와의 대화나 생활 속에서 실천할 약속을 적어보세요."></textarea>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" id="downloadBtn">제출용 파일 다운로드 (.txt)</button>
+    </div>
+    <div class="save-status" id="saveStatus"></div>
+  </div>
+
+</div>
+
+<div class="navfoot">
+  <a href="lesson12.html">&larr; 12차시 (이전)</a>
+  <a href="lesson14.html">14차시 (다음) &rarr;</a>
+</div>
+
+<script>
+function collectData(ids){
+  const res = {};
+  ids.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    if(el.type === 'checkbox'){
+      res[id] = el.checked;
+    } else {
+      res[id] = el.value;
+    }
+  });
+  return res;
+}
+function restoreData(ids, storeKey){
+  try{
+    const raw = localStorage.getItem(storeKey);
+    if(!raw) return;
+    const data = JSON.parse(raw);
+    ids.forEach(id=>{
+      const el = document.getElementById(id);
+      if(!el || data[id] === undefined) return;
+      if(el.type === 'checkbox'){
+        el.checked = !!data[id];
+      } else {
+        el.value = data[id];
+      }
+    });
+  }catch(e){}
+}
+function downloadText(filenameBase, lines){
+  const studentName = document.getElementById('name') ? (document.getElementById('name').value || '이름미입력') : '이름미입력';
+  const content = lines.join('\n');
+  const blob = new Blob([content], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filenameBase + '_' + studentName + '.txt';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+const INFO_IDS = ['grade','classno','studentno','name'];
+const CONTENT_IDS = ['my_view','friend_view','reason_diff','respect_meaning','learned','promise'];
+const ALL_IDS = INFO_IDS.concat(CONTENT_IDS);
+const STORE_KEY = 'ssec_lesson13_v1';
+
+window.addEventListener('DOMContentLoaded', ()=>{
+  restoreData(ALL_IDS, STORE_KEY);
+  const statusEl = document.getElementById('saveStatus');
+  function saveAll(){
+    const data = collectData(ALL_IDS);
+    localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2,'0');
+    const mm = String(now.getMinutes()).padStart(2,'0');
+    statusEl.textContent = '저장됨 \u2713 (' + hh + ':' + mm + ' 기준, 이 기기에 자동 저장됨)';
+  }
+  ALL_IDS.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.addEventListener('input', saveAll);
+    el.addEventListener('change', saveAll);
+  });
+  saveAll();
+
+  document.getElementById('downloadBtn').addEventListener('click', ()=>{
+    const d = collectData(ALL_IDS);
+    const lines = [
+      '[13차시] 관점의 다양성 인식하기 - 활동지 13',
+      '학년/반/번호: ' + (d.grade||'') + '학년 ' + (d.classno||'') + '반 ' + (d.studentno||'') + '번',
+      '이름: ' + (d.name||''),
+      '',
+      '1. 착시 그림 관찰',
+      '  - 내가 본 모습: ' + (d.my_view||''),
+      '  - 친구가 본 모습: ' + (d.friend_view||''),
+      '',
+      '2. 다르게 본 이유: ' + (d.reason_diff||''),
+      '',
+      '3. 서로 다른 관점을 존중한다는 의미: ' + (d.respect_meaning||''),
+      '',
+      '4. 오늘 배운 내용 정리',
+      '  - 새롭게 알게 된 점: ' + (d.learned||''),
+      '  - 앞으로 실천해 보고 싶은 점: ' + (d.promise||''),
+    ];
+    downloadText('13차시_활동지', lines);
+  });
+});
+</script>
+</body>
+</html>

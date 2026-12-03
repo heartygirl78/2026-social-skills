@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>14차시 - 관점 카드 만들기</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{
+  --primary:#9b87c9; --primary-dark:#6f5aa8; --primary-soft:#efe9fb;
+  --bg:#fbf7f2; --card:#fffefb;
+  --text:#3a3642; --sub:#8a8292; --border:#ece3f2;
+  --accent:#ffe1ec; --accent-text:#b1507a; --good:#4f9c76;
+  --radius-lg:22px; --radius-md:16px; --radius-sm:12px;
+
+  --lavender:#e6def8; --lavender-dark:#7c62b8;
+  --mint:#cdeedd; --mint-dark:#4f9c76;
+  --peach:#ffe3cf; --peach-dark:#c97b3f;
+  --sky:#d3e7fb; --sky-dark:#5f8fc0;
+  --pink:#ffdbe9; --pink-dark:#c15c82;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0; font-family:'Pretendard',-apple-system,'Noto Sans KR',sans-serif;
+  background:var(--bg); color:var(--text); line-height:1.8; padding-bottom:70px;
+  font-size:17px;
+}
+header.top{
+  background:linear-gradient(135deg,#a995d4 0%,#e8b4cf 100%); color:#fff; padding:20px 22px; position:sticky; top:0; z-index:10;
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+header.top a{color:#fff; text-decoration:none; font-size:16px; font-weight:600; border:2px solid rgba(255,255,255,.7); padding:9px 18px; border-radius:24px;}
+header.top a:hover{background:rgba(255,255,255,.18);}
+.title{font-size:21px; font-weight:800; letter-spacing:-0.2px;}
+.wrap{max-width:800px; margin:28px auto; padding:0 18px;}
+.card{
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius-lg);
+  padding:28px 28px; margin-bottom:24px; box-shadow:0 2px 14px rgba(60,60,40,.05);
+}
+.card h2{margin-top:0; font-size:21px; font-weight:800; color:var(--primary-dark); display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.badge{display:inline-block; background:var(--accent); color:var(--accent-text); font-size:14px; padding:5px 14px; border-radius:24px; font-weight:700;}
+.sub{color:var(--sub); font-size:16px; margin:6px 0 16px; line-height:1.7;}
+.flow{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;}
+.flow span{background:var(--primary-soft); color:var(--primary-dark); font-size:15px; font-weight:600; padding:9px 16px; border-radius:24px;}
+label{display:block; font-size:16px; font-weight:700; margin:18px 0 8px; color:var(--text);}
+input[type=text], textarea, select{
+  width:100%; padding:14px 16px; border:2px solid var(--border); border-radius:var(--radius-sm); font-size:17px;
+  font-family:inherit; background:#fffdf9; color:var(--text); line-height:1.6;
+}
+input[type=text]:focus, textarea:focus, select:focus{
+  outline:none; border-color:var(--primary); background:#fff; box-shadow:0 0 0 4px var(--primary-soft);
+}
+textarea{resize:vertical; min-height:90px;}
+.row-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.info-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:8px;}
+@media (max-width:600px){.row-grid,.info-grid{grid-template-columns:1fr 1fr;}}
+.example{background:var(--primary-soft); border-left:4px solid var(--primary); padding:14px 18px; font-size:15px; color:var(--primary-dark); border-radius:10px; margin:14px 0; line-height:1.7;}
+.card-table{width:100%; border-collapse:collapse; margin-top:14px;}
+.card-table th, .card-table td{border:1px solid var(--border); padding:12px; text-align:left;}
+.card-table th{background:var(--primary-soft); color:var(--primary-dark); font-weight:700;}
+.card-table input{border:1px solid var(--border); padding:8px 10px; font-size:15px;}
+.blank-sentence{font-size:17px; line-height:2.4; margin:14px 0; font-weight:500;}
+.blank-sentence input{display:inline-block; width:220px; border:none; border-bottom:3px solid var(--primary); border-radius:0; padding:4px 8px; font-size:17px; background:var(--primary-soft); font-weight:700; color:var(--primary-dark);}
+.actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px;}
+button{
+  cursor:pointer; border:none; border-radius:var(--radius-sm); padding:15px 26px; font-size:16px; font-weight:700;
+  font-family:inherit; transition:transform .1s, background .15s;
+}
+button:active{transform:scale(0.97);}
+.btn-primary{background:var(--primary); color:#fff; box-shadow:0 3px 10px rgba(123,99,180,.35);}
+.btn-primary:hover{background:var(--primary-dark);}
+.btn-ghost{background:#fff; color:var(--primary-dark); border:2px solid var(--border);}
+.btn-ghost:hover{background:var(--primary-soft); border-color:var(--primary);}
+.save-status{font-size:14.5px; color:var(--good); margin-top:14px; min-height:20px; font-weight:600;}
+.navfoot{display:flex; justify-content:space-between; max-width:800px; margin:0 auto 48px; padding:0 18px;}
+.navfoot a{
+  text-decoration:none; font-size:16px; color:var(--primary-dark); border:2px solid var(--border);
+  background:#fff; padding:13px 20px; border-radius:var(--radius-sm); font-weight:700;
+}
+.navfoot a:hover{background:var(--primary-soft); border-color:var(--primary);}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="title">사회정서교육 디지털 학습자료 &middot; 중1</div>
+  <a href="index.html">&larr; 목차로 돌아가기</a>
+</header>
+<div class="wrap">
+
+  <div class="card">
+    <h2>수업 안내 <span class="badge">학습 목표</span></h2>
+    <p class="sub">다양한 상황에서 인물들의 입장과 생각을 상상하고, 관점의 차이를 존중하는 태도를 기른다.</p>
+    <div class="flow">
+      <span>도입 - 상황 선택 및 상상</span>
+      <span>이해하기 - 관점 카드 만들기</span>
+      <span>연습하기 - 모둠 관점 나누기</span>
+      <span>적용하기 - 생각 확장하기</span>
+      <span>정리하기 - 오늘의 한 문장</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>학생 정보 입력</h2>
+    <div class="info-grid">
+      <div><label for="grade">학년</label><input type="text" id="grade" placeholder="예: 1"></div>
+      <div><label for="classno">반</label><input type="text" id="classno" placeholder="예: 3"></div>
+      <div><label for="studentno">번호</label><input type="text" id="studentno" placeholder="예: 15"></div>
+      <div><label for="name">이름</label><input type="text" id="name" placeholder="홍길동"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>활동지 14 &middot; 관점 카드 만들기</h2>
+    <p class="sub">다음 상황 중 하나를 선택하고, 등장인물의 입장에 따른 생각과 감정을 작성해 보세요.</p>
+
+    <div class="example">
+      <strong>상황 예시:</strong><br>
+      • <strong>상황 1:</strong> 점심시간, 급식줄을 서던 친구가 내 앞에 새치기를 했다.<br>
+      • <strong>상황 2:</strong> 친구가 내일 놀이공원 가기로 약속했는데, 저녁에 취소하자고 전화가 왔다.
+    </div>
+
+    <label for="selected_situation">선택한 상황 및 상황 설명</label>
+    <select id="selected_situation">
+      <option value="">-- 상황을 선택하세요 --</option>
+      <option value="상황 1: 급식줄 새치기">상황 1: 점심시간 급식줄 새치기</option>
+      <option value="상황 2: 약속 전날 취소">상황 2: 놀이공원 약속 전날 취소</option>
+      <option value="자율 상황">직접 만든 상황</option>
+    </select>
+
+    <div class="row-grid" style="margin-top:14px;">
+      <div>
+        <label for="my_thought">✏️ 내 생각</label>
+        <textarea id="my_thought" placeholder="이 상황에 대한 내 솔직한 생각이나 느낌을 적어보세요."></textarea>
+      </div>
+      <div>
+        <label for="friend_thought">✏️ 친구의 생각</label>
+        <textarea id="friend_thought" placeholder="상대방 친구는 어떤 생각을 했을지 상상해 보세요."></textarea>
+      </div>
+    </div>
+
+    <label style="margin-top:24px;">1. [관점 카드 만들기] 인물들의 입장, 생각, 행동 이유</label>
+    <div style="overflow-x:auto;">
+      <table class="card-table">
+        <thead>
+          <tr>
+            <th style="width:20%;">인물</th>
+            <th style="width:30%;">입장 (상황 속 역할)</th>
+            <th style="width:25%;">생각 / 감정</th>
+            <th style="width:25%;">그 이유는?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>나</strong></td>
+            <td><input type="text" id="p_me_role" placeholder="예: 새치기 당한 학생"></td>
+            <td><input type="text" id="p_me_feel" placeholder="예: 억울하고 화남"></td>
+            <td><input type="text" id="p_me_why" placeholder="예: 순서를 지키지 않아서"></td>
+          </tr>
+          <tr>
+            <td><strong>친구</strong></td>
+            <td><input type="text" id="p_fr_role" placeholder="예: 새치기한 친구"></td>
+            <td><input type="text" id="p_fr_feel" placeholder="예: 급함, 미안함"></td>
+            <td><input type="text" id="p_fr_why" placeholder="예: 다음 수업 준비물이 급해서"></td>
+          </tr>
+          <tr>
+            <td><strong>제 3자</strong></td>
+            <td><input type="text" id="p_other_role" placeholder="예: 뒤에 서 있던 친구/선생님"></td>
+            <td><input type="text" id="p_other_feel" placeholder="예: 안타까움, 중재하고 싶음"></td>
+            <td><input type="text" id="p_other_why" placeholder="예: 서로 오해가 생길까 봐"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <label style="margin-top:24px;">2. [관점 나누기] 모둠 친구들과 공통점과 차이점 비교</label>
+    <div class="row-grid">
+      <div>
+        <label for="common_pt" style="font-size:15px; font-weight:600; color:var(--primary-dark);">공통점</label>
+        <textarea id="common_pt" placeholder="서로 비슷하게 느낀 부분이나 이해된 점을 적어보세요."></textarea>
+      </div>
+      <div>
+        <label for="diff_pt" style="font-size:15px; font-weight:600; color:var(--primary-dark);">차이점</label>
+        <textarea id="diff_pt" placeholder="입장이나 관점에 따라 서로 다르게 해석한 부분을 적어보세요."></textarea>
+      </div>
+    </div>
+
+    <label style="margin-top:24px;">3. [생각 확장하기]</label>
+    <label for="empathy_def" style="font-size:15px; font-weight:600; color:var(--primary-dark);">1) 내가 생각하는 ‘공감’ 이란 무엇인가요?</label>
+    <textarea id="empathy_def" placeholder="내가 정의하는 공감의 의미를 작성해 보세요."></textarea>
+
+    <div class="blank-sentence">
+      2) 타인의 입장을 이해하기 위해 앞으로 나는 <input type="text" id="future_action" placeholder="예: 먼저 이유 물어보기"> 해 보고 싶다.
+    </div>
+
+    <label for="today_sentence" style="margin-top:20px;">4. [오늘의 한 문장] 오늘 배운 내용 중 가장 기억에 남는 문장을 적어보세요.</label>
+    <textarea id="today_sentence" placeholder="오늘 수업에서 마음에 와닿은 한 문장을 적어보세요."></textarea>
+
+    <div class="actions">
+      <button class="btn-primary" id="downloadBtn">제출용 파일 다운로드 (.txt)</button>
+    </div>
+    <div class="save-status" id="saveStatus"></div>
+  </div>
+
+</div>
+
+<div class="navfoot">
+  <a href="lesson13.html">&larr; 13차시 (이전)</a>
+  <a href="lesson15.html">15차시 (다음) &rarr;</a>
+</div>
+
+<script>
+function collectData(ids){
+  const res = {};
+  ids.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    if(el.type === 'checkbox'){
+      res[id] = el.checked;
+    } else {
+      res[id] = el.value;
+    }
+  });
+  return res;
+}
+function restoreData(ids, storeKey){
+  try{
+    const raw = localStorage.getItem(storeKey);
+    if(!raw) return;
+    const data = JSON.parse(raw);
+    ids.forEach(id=>{
+      const el = document.getElementById(id);
+      if(!el || data[id] === undefined) return;
+      if(el.type === 'checkbox'){
+        el.checked = !!data[id];
+      } else {
+        el.value = data[id];
+      }
+    });
+  }catch(e){}
+}
+function downloadText(filenameBase, lines){
+  const studentName = document.getElementById('name') ? (document.getElementById('name').value || '이름미입력') : '이름미입력';
+  const content = lines.join('\n');
+  const blob = new Blob([content], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filenameBase + '_' + studentName + '.txt';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+const INFO_IDS = ['grade','classno','studentno','name'];
+const CONTENT_IDS = [
+  'selected_situation','my_thought','friend_thought',
+  'p_me_role','p_me_feel','p_me_why',
+  'p_fr_role','p_fr_feel','p_fr_why',
+  'p_other_role','p_other_feel','p_other_why',
+  'common_pt','diff_pt','empathy_def','future_action','today_sentence'
+];
+const ALL_IDS = INFO_IDS.concat(CONTENT_IDS);
+const STORE_KEY = 'ssec_lesson14_v1';
+
+window.addEventListener('DOMContentLoaded', ()=>{
+  restoreData(ALL_IDS, STORE_KEY);
+  const statusEl = document.getElementById('saveStatus');
+  function saveAll(){
+    const data = collectData(ALL_IDS);
+    localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2,'0');
+    const mm = String(now.getMinutes()).padStart(2,'0');
+    statusEl.textContent = '저장됨 \u2713 (' + hh + ':' + mm + ' 기준, 이 기기에 자동 저장됨)';
+  }
+  ALL_IDS.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.addEventListener('input', saveAll);
+    el.addEventListener('change', saveAll);
+  });
+  saveAll();
+
+  document.getElementById('downloadBtn').addEventListener('click', ()=>{
+    const d = collectData(ALL_IDS);
+    const lines = [
+      '[14차시] 관점 카드 만들기 - 활동지 14',
+      '학년/반/번호: ' + (d.grade||'') + '학년 ' + (d.classno||'') + '반 ' + (d.studentno||'') + '번',
+      '이름: ' + (d.name||''),
+      '',
+      '선택한 상황: ' + (d.selected_situation||''),
+      '내 생각: ' + (d.my_thought||''),
+      '친구 생각: ' + (d.friend_thought||''),
+      '',
+      '1. 관점 카드 분석',
+      '  - 나 [역할: ' + (d.p_me_role||'') + ' / 감정: ' + (d.p_me_feel||'') + ' / 이유: ' + (d.p_me_why||'') + ']',
+      '  - 친구 [역할: ' + (d.p_fr_role||'') + ' / 감정: ' + (d.p_fr_feel||'') + ' / 이유: ' + (d.p_fr_why||'') + ']',
+      '  - 제3자 [역할: ' + (d.p_other_role||'') + ' / 감정: ' + (d.p_other_feel||'') + ' / 이유: ' + (d.p_other_why||'') + ']',
+      '',
+      '2. 관점 나누기',
+      '  - 공통점: ' + (d.common_pt||''),
+      '  - 차이점: ' + (d.diff_pt||''),
+      '',
+      '3. 생각 확장하기',
+      '  - 내가 생각하는 공감: ' + (d.empathy_def||''),
+      '  - 앞으로 다짐: 타인의 입장을 이해하기 위해 앞으로 나는 ' + (d.future_action||'') + ' 해 보고 싶다.',
+      '',
+      '4. 오늘의 한 문장: ' + (d.today_sentence||''),
+    ];
+    downloadText('14차시_활동지', lines);
+  });
+});
+</script>
+</body>
+</html>

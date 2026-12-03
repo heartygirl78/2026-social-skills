@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>16차시 - 감정 말풍선 채우기</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{
+  --primary:#9b87c9; --primary-dark:#6f5aa8; --primary-soft:#efe9fb;
+  --bg:#fbf7f2; --card:#fffefb;
+  --text:#3a3642; --sub:#8a8292; --border:#ece3f2;
+  --accent:#ffe1ec; --accent-text:#b1507a; --good:#4f9c76;
+  --radius-lg:22px; --radius-md:16px; --radius-sm:12px;
+
+  --lavender:#e6def8; --lavender-dark:#7c62b8;
+  --mint:#cdeedd; --mint-dark:#4f9c76;
+  --peach:#ffe3cf; --peach-dark:#c97b3f;
+  --sky:#d3e7fb; --sky-dark:#5f8fc0;
+  --pink:#ffdbe9; --pink-dark:#c15c82;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0; font-family:'Pretendard',-apple-system,'Noto Sans KR',sans-serif;
+  background:var(--bg); color:var(--text); line-height:1.8; padding-bottom:70px;
+  font-size:17px;
+}
+header.top{
+  background:linear-gradient(135deg,#a995d4 0%,#e8b4cf 100%); color:#fff; padding:20px 22px; position:sticky; top:0; z-index:10;
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+header.top a{color:#fff; text-decoration:none; font-size:16px; font-weight:600; border:2px solid rgba(255,255,255,.7); padding:9px 18px; border-radius:24px;}
+header.top a:hover{background:rgba(255,255,255,.18);}
+.title{font-size:21px; font-weight:800; letter-spacing:-0.2px;}
+.wrap{max-width:800px; margin:28px auto; padding:0 18px;}
+.card{
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius-lg);
+  padding:28px 28px; margin-bottom:24px; box-shadow:0 2px 14px rgba(60,60,40,.05);
+}
+.card h2{margin-top:0; font-size:21px; font-weight:800; color:var(--primary-dark); display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.badge{display:inline-block; background:var(--accent); color:var(--accent-text); font-size:14px; padding:5px 14px; border-radius:24px; font-weight:700;}
+.sub{color:var(--sub); font-size:16px; margin:6px 0 16px; line-height:1.7;}
+.flow{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;}
+.flow span{background:var(--primary-soft); color:var(--primary-dark); font-size:15px; font-weight:600; padding:9px 16px; border-radius:24px;}
+label{display:block; font-size:16px; font-weight:700; margin:18px 0 8px; color:var(--text);}
+input[type=text], textarea, select{
+  width:100%; padding:14px 16px; border:2px solid var(--border); border-radius:var(--radius-sm); font-size:17px;
+  font-family:inherit; background:#fffdf9; color:var(--text); line-height:1.6;
+}
+input[type=text]:focus, textarea:focus, select:focus{
+  outline:none; border-color:var(--primary); background:#fff; box-shadow:0 0 0 4px var(--primary-soft);
+}
+textarea{resize:vertical; min-height:90px;}
+.row-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+.info-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:8px;}
+@media (max-width:600px){.row-grid,.info-grid{grid-template-columns:1fr 1fr;}}
+.example{background:var(--primary-soft); border-left:4px solid var(--primary); padding:14px 18px; font-size:15px; color:var(--primary-dark); border-radius:10px; margin:14px 0; line-height:1.7;}
+.actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px;}
+button{
+  cursor:pointer; border:none; border-radius:var(--radius-sm); padding:15px 26px; font-size:16px; font-weight:700;
+  font-family:inherit; transition:transform .1s, background .15s;
+}
+button:active{transform:scale(0.97);}
+.btn-primary{background:var(--primary); color:#fff; box-shadow:0 3px 10px rgba(123,99,180,.35);}
+.btn-primary:hover{background:var(--primary-dark);}
+.btn-ghost{background:#fff; color:var(--primary-dark); border:2px solid var(--border);}
+.btn-ghost:hover{background:var(--primary-soft); border-color:var(--primary);}
+.save-status{font-size:14.5px; color:var(--good); margin-top:14px; min-height:20px; font-weight:600;}
+.navfoot{display:flex; justify-content:space-between; max-width:800px; margin:0 auto 48px; padding:0 18px;}
+.navfoot a{
+  text-decoration:none; font-size:16px; color:var(--primary-dark); border:2px solid var(--border);
+  background:#fff; padding:13px 20px; border-radius:var(--radius-sm); font-weight:700;
+}
+.navfoot a:hover{background:var(--primary-soft); border-color:var(--primary);}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="title">사회정서교육 디지털 학습자료 &middot; 중1</div>
+  <a href="index.html">&larr; 목차로 돌아가기</a>
+</header>
+<div class="wrap">
+
+  <div class="card">
+    <h2>수업 안내 <span class="badge">학습 목표</span></h2>
+    <p class="sub">맥락 안경 3단계(관찰-이해-질문)를 활용하여 상황과 배경을 다각도로 파악하고 인물의 감정 말풍선을 완성한다.</p>
+    <div class="flow">
+      <span>도입 - 맥락 안경 3단계</span>
+      <span>이해하기 - 관찰과 감정 추측</span>
+      <span>연습하기 - 감정 확인 질문 작성</span>
+      <span>적용하기 - 감정 말풍선 채우기</span>
+      <span>정리하기 - 맥락 공감 성찰</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>학생 정보 입력</h2>
+    <div class="info-grid">
+      <div><label for="grade">학년</label><input type="text" id="grade" placeholder="예: 1"></div>
+      <div><label for="classno">반</label><input type="text" id="classno" placeholder="예: 3"></div>
+      <div><label for="studentno">번호</label><input type="text" id="studentno" placeholder="예: 15"></div>
+      <div><label for="name">이름</label><input type="text" id="name" placeholder="홍길동"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>활동지 16 &middot; 감정 말풍선 채우기</h2>
+    <p class="sub">제시된 상황을 맥락 안경 3단계로 분석하고 감정 말풍선을 채워봅시다.</p>
+
+    <div class="example">
+      <strong>제시 상황:</strong> 수업시간에 선생님이 내 자리 앞으로 갑자기 다가왔다.
+    </div>
+
+    <label for="observe_clues">1. 관찰하기</label>
+    <p class="sub" style="margin-top:-6px;">인물의 표정, 자세, 주변 상황, 분위기 등 눈에 보이는 단서를 적어 보세요.</p>
+    <textarea id="observe_clues" placeholder="예: 선생님의 걸음걸이, 주변 친구들의 시선, 나의 긴장된 표정 등"></textarea>
+
+    <label>2. 이해하기</label>
+    <p class="sub" style="margin-top:-6px;">인물이 느끼고 있을 감정을 추측하고 이유를 생각하여 적어 보세요.</p>
+    <div class="row-grid">
+      <div>
+        <label for="feel_guess" style="font-size:14.5px;">추측한 감정 (예: 당황함, 긴장됨, 놀람 등)</label>
+        <input type="text" id="feel_guess" placeholder="예: 당황함">
+      </div>
+      <div>
+        <label for="feel_why" style="font-size:14.5px;">그렇게 생각한 이유</label>
+        <input type="text" id="feel_why" placeholder="예: 준비물을 두고 왔거나 내가 발표할 차례인가 해서">
+      </div>
+    </div>
+
+    <label for="empathy_q" style="margin-top:20px;">3. 질문하기</label>
+    <p class="sub" style="margin-top:-6px;">인물의 마음을 정확히 파악할 수 있는 감정 확인 질문을 적어 보세요. (예: 혹시 모두가 너를 봐서 당황했어?)</p>
+    <textarea id="empathy_q" placeholder="상대의 감정을 확인하고 공감해 주는 질문을 만들어 보세요."></textarea>
+
+    <label for="speech_bubble" style="margin-top:20px;">4. 감정 말풍선 완성하기</label>
+    <p class="sub" style="margin-top:-6px;">인물이 느꼈을 감정과 그 이유(상황의 맥락)를 말풍선 안에 들어갈 말로 완성해 보세요.</p>
+    <textarea id="speech_bubble" placeholder="말풍선 내용: (예: 갑자기 선생님이 다가오셔서 혹시 지적받을까 봐 너무 긴장되고 놀랐어!)"></textarea>
+
+    <label for="reflection" style="margin-top:20px;">5. 성찰하기</label>
+    <p class="sub" style="margin-top:-6px;">오늘 활동을 하며 깨달은 점이나 공감하기 위해 기억하고 싶은 점을 적어 보세요.</p>
+    <textarea id="reflection" placeholder="맥락을 바라보는 공감에 대해 깨달은 점을 작성하세요."></textarea>
+
+    <div class="actions">
+      <button class="btn-primary" id="downloadBtn">제출용 파일 다운로드 (.txt)</button>
+    </div>
+    <div class="save-status" id="saveStatus"></div>
+  </div>
+
+</div>
+
+<div class="navfoot">
+  <a href="lesson15.html">&larr; 15차시 (이전)</a>
+  <a href="index.html">목차로 돌아가기 &rarr;</a>
+</div>
+
+<script>
+function collectData(ids){
+  const res = {};
+  ids.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    if(el.type === 'checkbox'){
+      res[id] = el.checked;
+    } else {
+      res[id] = el.value;
+    }
+  });
+  return res;
+}
+function restoreData(ids, storeKey){
+  try{
+    const raw = localStorage.getItem(storeKey);
+    if(!raw) return;
+    const data = JSON.parse(raw);
+    ids.forEach(id=>{
+      const el = document.getElementById(id);
+      if(!el || data[id] === undefined) return;
+      if(el.type === 'checkbox'){
+        el.checked = !!data[id];
+      } else {
+        el.value = data[id];
+      }
+    });
+  }catch(e){}
+}
+function downloadText(filenameBase, lines){
+  const studentName = document.getElementById('name') ? (document.getElementById('name').value || '이름미입력') : '이름미입력';
+  const content = lines.join('\n');
+  const blob = new Blob([content], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filenameBase + '_' + studentName + '.txt';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+const INFO_IDS = ['grade','classno','studentno','name'];
+const CONTENT_IDS = ['observe_clues','feel_guess','feel_why','empathy_q','speech_bubble','reflection'];
+const ALL_IDS = INFO_IDS.concat(CONTENT_IDS);
+const STORE_KEY = 'ssec_lesson16_v1';
+
+window.addEventListener('DOMContentLoaded', ()=>{
+  restoreData(ALL_IDS, STORE_KEY);
+  const statusEl = document.getElementById('saveStatus');
+  function saveAll(){
+    const data = collectData(ALL_IDS);
+    localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2,'0');
+    const mm = String(now.getMinutes()).padStart(2,'0');
+    statusEl.textContent = '저장됨 \u2713 (' + hh + ':' + mm + ' 기준, 이 기기에 자동 저장됨)';
+  }
+  ALL_IDS.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.addEventListener('input', saveAll);
+    el.addEventListener('change', saveAll);
+  });
+  saveAll();
+
+  document.getElementById('downloadBtn').addEventListener('click', ()=>{
+    const d = collectData(ALL_IDS);
+    const lines = [
+      '[16차시] 감정 말풍선 채우기 - 활동지 16',
+      '학년/반/번호: ' + (d.grade||'') + '학년 ' + (d.classno||'') + '반 ' + (d.studentno||'') + '번',
+      '이름: ' + (d.name||''),
+      '',
+      '1. 관찰하기: ' + (d.observe_clues||''),
+      '2. 이해하기 (감정 및 이유): ' + (d.feel_guess||'') + ' / ' + (d.feel_why||''),
+      '3. 질문하기: ' + (d.empathy_q||''),
+      '4. 감정 말풍선: ' + (d.speech_bubble||''),
+      '5. 성찰하기: ' + (d.reflection||''),
+    ];
+    downloadText('16차시_활동지', lines);
+  });
+});
+</script>
+</body>
+</html>
